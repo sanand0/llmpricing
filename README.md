@@ -21,7 +21,7 @@ These are shown in green 🟢 and are the best LLMs to use.
 Some LLMs are "pareto suboptimal", i.e. there is no LLM worse in both cost and quality.
 These are shown in red 🔴 and are the LLMs to avoid.
 
-Last updated: **29 Nov 2026**
+Last updated: **6 Dec 2026**
 
 Alternatives: [ArtificialAnalysis.ai](https://artificialanalysis.ai/)
 
@@ -70,9 +70,10 @@ WebSocket URL. `--timeout` bounds connection/commands and the total wait for tab
 Failures leave the previous export untouched.
 
 The downloader finds the ranking by its column labels and opens **View all** when
-Arena shows a preview. In the current ranked list, the blended price's tooltip
-contains the input/output price pair used by the TSV. The downloader also accepts
-Arena's earlier `Model`, `Score`, and `Price $/M` table.
+Arena shows a preview. When the ranking shows only median cost per task, the downloader
+exports scores with `N/A` for token pricing. It reads input/output prices from the
+blended-price tooltip when available and also accepts Arena's earlier `Model`,
+`Score`, and `Price $/M` table.
 
 Extraction reads DOM text in a background tab and waits for every row to have a
 model, score, and price (including explicit `N/A`). The browser handles redirects.

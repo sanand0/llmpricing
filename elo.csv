@@ -53,6 +53,7 @@ GPT-6.1 Terra (Max),1474,1498,1541,1,2026-10,,https://arena.ai/leaderboard/text
 claude-opus-4-5-20251101-high-32k,1473,1501,1530,5,2025-11,2026-11-24,https://arena.ai/leaderboard/text
 claude-sonnet-5.5-xhigh,1473,1496,1516,2,2026-09,,https://arena.ai/leaderboard/text
 "Grok 4.20 Beta (Reasoning, 0309)",1472,1489,1511,1.25,,,https://arena.ai/leaderboard/text
+Muse Ember (Max),1471,1488,1526,,2026-11,,
 GPT-6.2 Astra (Max),1467,1478,1516,,2026-11,,
 grok-4.5,1466,1488,1514,2,2026-07,,https://openrouter.ai/x-ai/grok-4.5
 glm-5.2-max,1475,1496,1516,0.75,2026-06,,https://api.deepinfra.com/models/list
@@ -410,7 +411,7 @@ qwen2-72b-instruct,1262,1274,1297,0.34,2024-06,2025-08-20,https://openrouter.ai/
 claude-3-haiku-20240307,1262,1266,1301,0.25,2024-03,2026-04-20,https://docs.anthropic.com/en/docs/about-claude/model-deprecations
 amazon-nova-lite-v1.0,1260,1272,1306,0.06,2024-12,,https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html
 gemini-1.5-flash-8b-001,1259,1259,1271,0.0375,2024-10,2025-09-24,https://ai.google.dev/gemini-api/docs/deprecations
-phi-4,1256,1278,1306,0.07,2024-11,,https://openrouter.ai/microsoft/phi-4
+phi-4,1256,1278,1306,0.07,2024-11,2026-12-31,https://openrouter.ai/microsoft/phi-4
 olmo-2-0325-32b-instruct,1252,1262,1280,0.05,2025-05,,https://openrouter.ai/allenai/olmo-2-0325-32b-instruct
 command-r-08-2024,1251,1257,1281,0.15,2024-08,,https://openrouter.ai/cohere/command-r-08-2024
 mistral-large-2402,1243,1263,1295,8,2023-11,2025-06-16,https://docs.mistral.ai/getting-started/models/models_overview/

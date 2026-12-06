@@ -1,5 +1,16 @@
 # Prompts
 
+## Fix leaderboard, 06 Dec 2026
+
+<!--
+cd ~/code/llmpricing
+codex --model gpt-6.2-sol --config model_reasoning_effort=medium
+-->
+
+Run `just build`. Fix failures if any.
+
+<!-- codex resume 01a2497e-20da-7983-8771-90cb87971e34 -->
+
 ## Fix leaderboard, 22 Nov 2026
 
 <!--

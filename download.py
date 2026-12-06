@@ -34,7 +34,7 @@ const text = node => node.textContent.trim().replace(/\s+/g, " ");
 const required = ["Model", "Score", "Price $/M"];
 const columnIndices = (headers, labels) =>
   labels.map(label => headers.findIndex(h => h.toLowerCase() === label.toLowerCase()));
-const exportRows = (rows, indices, getCells, blendedPrice = false) => {
+const exportRows = (rows, indices, getCells, rankedList = false) => {
   if (!rows.length) return {waiting: "Waiting for leaderboard rows"};
   const lines = [required.join("\t")];
   const lastIndex = Math.max(...indices);
@@ -42,13 +42,13 @@ const exportRows = (rows, indices, getCells, blendedPrice = false) => {
     const cells = getCells(row);
     if (cells.length <= lastIndex) return {waiting: `Incomplete row ${i + 1}`};
     const [modelCell, scoreCell, priceCell] = indices.map(index => cells[index]);
-    const modelNode = modelCell.querySelector("a") ?? (blendedPrice ? null : modelCell);
+    const modelNode = modelCell.querySelector("a") ?? (rankedList ? null : modelCell);
     const model = modelNode?.textContent.trim().split(/\n/)[0].replace(/\s+/g, " ");
     // Scores may concatenate confidence intervals and status badges without spaces.
     const score = text(scoreCell).match(/^\d+(?:,\d{3})*(?:\.\d+)?(?=\s|±|$)/)?.[0].replace(/,/g, "");
-    const displayedPrice = text(priceCell);
+    const displayedPrice = priceCell ? text(priceCell) : "N/A";
     // The blended-price cell's tooltip supplies the original input/output pair.
-    const price = blendedPrice && displayedPrice !== "N/A"
+    const price = rankedList && displayedPrice !== "N/A"
       ? priceCell.querySelector("[title]")?.title.trim().match(/^\$[\d.,]+\s*\/\s*\$[\d.,]+$/)?.[0]
       : displayedPrice;
     if (!model || !score || !price) return {waiting: `Row ${i + 1} has an empty model, invalid score or missing input/output price`};
@@ -71,7 +71,10 @@ for (const table of document.querySelectorAll("table")) {
 for (const list of document.querySelectorAll("ol")) {
   const headers = Array.from(list.previousElementSibling?.children ?? [], text);
   const indices = columnIndices(headers, ["Model Ranking", "Score", "Blended price $/M (3:1)"]);
-  if (indices.includes(-1)) continue;
+  const [modelIndex, scoreIndex, priceIndex] = indices;
+  if (modelIndex < 0 || scoreIndex < 0) continue;
+  // Task cost cannot be converted to a per-token price without token counts.
+  if (priceIndex < 0 && !headers.some(header => /^cost per task \(p50\)$/i.test(header))) continue;
   const buttons = list.closest("section")?.querySelectorAll('button[aria-expanded="false"]') ?? [];
   const expand = [...buttons].find(button => text(button).toLowerCase() === "view all");
   if (expand) {

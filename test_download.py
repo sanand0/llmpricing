@@ -125,6 +125,20 @@ def test_ranked_list_expands_and_reads_input_output_price(collapsed):
         assert "price" in extract([], ranking=ranking)["waiting"]
 
 
+@pytest.mark.parametrize("collapsed", [False, True])
+def test_ranked_list_exports_scores_when_only_task_cost_is_shown(collapsed):
+    ranking = {
+        "headers": ["Model Ranking", "Score", "Cost per task (P50)"],
+        "rows": [[{"text": "1model", "link": "model"}, "1,500", "$0.05"]],
+        "collapsed": collapsed,
+    }
+    result = extract([], ranking=ranking)
+    if collapsed:
+        assert result["clicked"] and result["waiting"]
+    else:
+        assert result == TSV.replace("$1 / $2", "N/A")
+
+
 class FakeSocket:
     def __init__(self, *, values=(TSV,), failure=None):
         self.values = deque(values)
