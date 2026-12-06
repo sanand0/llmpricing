@@ -1,5 +1,24 @@
 # Prompts
 
+## Rename master to main, 06 Dec 2026
+
+<!--
+cd ~/code/llmpricing
+codex --model gpt-6-luna --config model_reasoning_effort=high
+-->
+
+Rename the main branch to master. Make sure that happens on plutonium as well (you can reach it via `ssh plutonium`) in `C:\code\llmpricing\` = `~/code/llmpricing/` on plutonium. I should be able to push from this machine and pull on plutonium smoothly.
+
+---
+
+Sorry, I meant rename the master branch to main, not the other way around. Make sure that happens on plutonium as well.
+
+---
+
+Make sure GitHub treats main as the default branch - e.g. via `gh`
+
+<!-- codex resume 01a24be9-fdc2-7f51-b665-e9381eb245f5 -->
+
 ## Fix leaderboard, 06 Dec 2026
 
 <!--
