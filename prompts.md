@@ -1,5 +1,20 @@
 # Prompts
 
+## Fix 404, 08 Dec 2026
+
+<!--
+cd ~/code/llmpricing
+codex --model gpt-6.2-sol --config model_reasoning_effort=medium
+-->
+
+Why is https://sanand0.github.io/llmpricing/ returning a HTTP 404? Some GitHub issue? Or something else? Fix if possible
+
+---
+
+An issue was raised about this on GitHub. Clarify and close.
+
+<!-- codex resume 01a25655-b176-7681-81e9-74797ccbc7d6 -->
+
 ## Rename master to main, 06 Dec 2026
 
 <!--
